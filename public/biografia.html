@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Biography | Love Olive Kitchen</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons (iconos gratuitos) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap');
+
+        :root {
+            --rosa: #eba2b1;
+            --rosa-claro: #f7d7df;
+            --oliva: #7e7c41;
+            --cafe: #8c3b19;
+        }
+
+        .instrument-sans-regular {
+            font-family: "Instrument Sans", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+        }
+
+        h1 {
+            font-family: "Instrument Sans", sans-serif;
+            font-size: 38px;
+            font-weight: 400;
+            color: var(--oliva);
+            margin: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* LOGO */
+        .logotipo {
+            height: 80px;
+            margin: 5px;
+        }
+
+        /* NAVBAR (fondo rosa y sombra para páginas internas) */
+        .navbar {
+            background-color: var(--rosa-claro) !important;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .15);
+        }
+
+        .navbar a {
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .navbar a:hover {
+            color: #fff;
+            opacity: .85;
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: none;
+            width: 30px;
+            height: 20px;
+            position: relative;
+        }
+
+        .navbar-toggler-icon::before,
+        .navbar-toggler-icon::after,
+        .navbar-toggler-icon span {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #fff;
+            /* blanco para contrastar en rosa */
+            transition: .3s;
+        }
+
+        .navbar-toggler-icon::before {
+            top: 0;
+        }
+
+        .navbar-toggler-icon span {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .navbar-toggler-icon::after {
+            bottom: 0;
+        }
+
+        /* FOOTER (igual que index) */
+        .footer-menu {
+            list-style: none;
+            text-align: center;
+        }
+
+        .footer-menu a {
+            text-decoration: none;
+            color: var(--cafe);
+        }
+
+        .footer-menu a:hover {
+            text-decoration: underline;
+        }
+
+        /* min-width 760px */
+        @media screen and (min-width: 760px) {
+            .footer-menu {
+                display: flex;
+                justify-content: center;
+                gap: 30px;
+            }
+        }
+
+        /* Espacio superior para que no tape el contenido si se usa navbar fija */
+        main {
+            padding-top: 90px;
+            padding-bottom: 60px;
+        }
+
+        /* Responsive: fondo del menú colapsado */
+        @media (max-width:960px) {
+            .navbar-collapse {
+				background-color: #eba2b1;
+				padding: 15px;
+				border-radius: 10px;
+				text-transform: uppercase;
+				width: 50% !important;
+				position: absolute;
+				top: 90px;
+				right: 15px;
+			}
+        }
+
+        /* Estilo tipo documento para la biografía */
+        .section-title {
+            border-left: 4px solid #7e7c41;
+            /* oliva (paleta del sitio) */
+            padding-left: .75rem;
+            margin-bottom: .75rem;
+        }
+
+        .lead {
+            color: #6c757d;
+        }
+
+        /* tono gris Bootstrap */
+        .list-group-item {
+            background: transparent;
+            border: 0;
+        }
+
+        .menu{
+  position:absolute;
+  top:50%;
+  left:0;
+  transform: translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+/* Estado base (ancho compacto) */
+.menu-item{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:70px;              /* ancho cerrado */
+  height:70px;
+  padding:14px 16px;
+  border-top-right-radius:8px;
+  border-bottom-right-radius:8px;
+  text-decoration:none;
+  overflow:hidden;         /* oculta el texto cuando está cerrado */
+  transition: width .35s ease;
+  cursor:pointer;
+}
+
+.menu-item .menu-icon{
+  width:42px;
+  height:42px;
+  flex:0 0 auto;
+  object-fit:contain;
+}
+
+/* Texto oculto por defecto, aparece con la animación */
+.menu-item .menu-label{
+  color:#fff;
+  font-family:"Instrument Sans", sans-serif;
+  font-weight:600;
+  letter-spacing:.04em;
+  white-space:nowrap;
+  opacity:0;
+  transform: translateX(-8px);
+  transition: opacity .25s ease .08s, transform .25s ease .08s;
+}
+
+/* Al pasar el mouse: expandir a la derecha y mostrar texto */
+.menu-item:hover{
+  width:240px; /* se expande hacia la derecha, el borde izquierdo queda fijo */
+}
+.menu-item:hover .menu-label{
+  opacity:1;
+  transform: translateX(0);
+}
+
+/* min-width 760px: un poco más grande */
+@media screen and (min-width:760px){
+  .menu-item{ width:90px; height:90px; padding:16px 18px; }
+  .menu-item .menu-icon{ width:48px; height:48px; }
+  .menu-item:hover{ width:320px; }
+}
+
+    </style>
+</head>
+
+<body>
+
+
+    <div class="menu">
+			<a class="menu-item" style="background-color:#8c3b19;" 
+				href="./assets/menu.pdf" aria-label="Open menu">
+				<img src="./assets/img/icono-plato.png" alt="" class="menu-icon">
+				<span class="menu-label">MENU</span>
+			</a>
+
+			<a class="menu-item" style="background-color:#eba2b1;" 
+				href="https://wa.me/16154742818?text=Hello%20Love%20Olive%20Kitchen!%20I%20would%20like%20to%20make%20a%20reservation.%20Could%20you%20please%20help%20me%20with%20availability%20and%20details%3F" 
+				target="_blank" rel="noopener" aria-label="Reserve on WhatsApp">
+				<img src="./assets/img/icono-fecha.png" alt="" class="menu-icon">
+				<span class="menu-label">RESERVE</span>
+			</a>
+
+			<a class="menu-item" style="background-color:#7e7c41;" 
+				href="https://wa.me/16154742818?text=Hello%20Love%20Olive%20Kitchen!%20I%27m%20interested%20in%20offering%20a%20gourmet%20menu.%20Could%20you%20share%20more%20information%3F" 
+				target="_blank" rel="noopener" aria-label="Offer a gourmet menu on WhatsApp">
+				<img src="./assets/img/icono-hojas.png" alt="" class="menu-icon">
+				<span class="menu-label">OFFER A GOURMET MENU</span>
+			</a>
+			</div>
+
+
+    <!-- NAVBAR (replicado del index, pero con fondo rosa y sombra) -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container px-4x">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <img src="./assets/img/logotipo.png" alt="Love Olive Kitchen" class="logotipo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+                aria-controls="nav" aria-expanded="false" aria-label="Menú">
+                <span class="navbar-toggler-icon"><span class="toggler-line"></span></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="biografia.html">BIOGRAPHY</a></li>
+          <li class="nav-item"><a class="nav-link" href="inspiracion.html">INSPIRATION</a></li>
+          <li class="nav-item"><a class="nav-link" href="./assets/menu.pdf" target="_blank">MENU</a></li>
+          <li class="nav-item">
+            <a class="nav-link"
+                href="https://wa.me/16154742818?text=Hello%20Love%20Olive%20Kitchen!%20I%20would%20like%20to%20make%20a%20reservation.%20Could%20you%20please%20help%20me%20with%20availability%20and%20details%3F"
+                target="_blank"
+                rel="noopener">
+                MAKE A RESERVATION
+            </a>
+            </li>
+
+            <li class="nav-item">
+            <a class="nav-link"
+                href="https://wa.me/16154742818?text=Hello%20Love%20Olive%20Kitchen!%20I%27m%20interested%20in%20your%20Meetings%20and%20Events%20services.%20Could%20you%20share%20more%20information%20about%20it%3F"
+                target="_blank"
+                rel="noopener">
+                MEETINGS AND EVENTS
+            </a>
+            </li>
+
+            <li class="nav-item">
+            <a class="nav-link"
+                href="https://wa.me/16154742818?text=Hello%20Love%20Olive%20Kitchen!%20I%20would%20like%20to%20get%20in%20touch%20for%20a%20general%20inquiry.%20Could%20you%20please%20assist%20me%3F"
+                target="_blank"
+                rel="noopener">
+                CONTACT
+            </a>
+            </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- FIN NAVBAR -->
+
+    <!-- CONTENIDO CENTRAL -->
+    <main class="container" style="margin-top: 64px;">
+        <h1 class="p-5">Biography</h1>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+
+                <!-- Title + Subtitle -->
+                <header class="mb-4">
+                    <h1 class="display-5 text-dark mb-1">Chef Leticia Saenz</h1>
+                    <p class="lead text-secondary m-0">Pharmaceutical Chemist and Founder of Love Olive Kitchen</p>
+                </header>
+
+                <!-- Intro -->
+                <section class="mb-4">
+                    <p class="fs-5">
+                        Leticia Saenz is a culinary entrepreneur who has revolutionized the concept of healthy eating by
+                        merging her solid background in pharmaceutical chemistry with an unwavering passion for
+                        conscious gastronomy.
+                    </p>
+                </section>
+
+                <!-- Academic Background and Specialization -->
+                <section class="doc-section mb-4">
+                    <h2 class="h4 section-title">Academic Background and Specialization</h2>
+                    <p>
+                        With a degree in pharmaceutical chemistry, Leticia developed a deep understanding of the
+                        molecular composition of foods and their impact on the human body. This scientific foundation
+                        allowed her to approach food sensitivities from a technical and evidence-based perspective,
+                        applying principles of pharmacology to everyday nutrition.
+                    </p>
+                    <p>
+                        During the 2020 pandemic, Leticia complemented her education by completing Harvard University's
+                        prestigious <em>Chemistry in Food</em> course, where she deepened her knowledge of the science
+                        behind chemical interactions in cooking, ingredient transformation, and the effects of culinary
+                        processes on the nutritional value of foods.
+                    </p>
+                </section>
+
+                <!-- Professional Development and Research -->
+                <section class="doc-section mb-4">
+                    <h2 class="h4 section-title">Professional Development and Research</h2>
+                    <p>
+                        Her professional trajectory took a definitive turn when she applied her pharmaceutical chemistry
+                        knowledge to research and develop recipes free from common allergens such as eggs and flour.
+                        This culinary research work led her to systematically experiment with different ingredient
+                        combinations, eliminating fillers and highly processed components.
+                    </p>
+                    <p>
+                        Leticia's scientific approach to cooking allowed her to understand, at a molecular level, how
+                        certain ingredients affect blood glucose levels and general metabolism. Her formulations have
+                        demonstrated effectiveness in stabilizing glucose levels in people with diabetes, validated by
+                        direct feedback from her clients.
+                    </p>
+                </section>
+
+                <!-- Professional Philosophy -->
+                <section class="doc-section mb-4">
+                    <h2 class="h4 section-title">Professional Philosophy</h2>
+                    <p>As a chemistry expert, Leticia knows firsthand the benefits of reducing artificial and processed
+                        chemicals in the diet. Her professional approach focuses on three fundamental pillars:</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item px-0">
+                            <strong>Evidence-Based Nutrition:</strong> Each dish is designed with an optimal balance of
+                            proteins, healthy carbohydrates, and vegetables.
+                        </li>
+                        <li class="list-group-item px-0">
+                            <strong>Seasonal Ingredients:</strong> She prioritizes freshness and quality over
+                            convenience, using seasonal ingredients at their optimal nutritional peak.
+                        </li>
+                        <li class="list-group-item px-0">
+                            <strong>Innovation Without Compromise:</strong> She develops gastronomic options that
+                            eliminate sugar and processed flour without sacrificing flavor or satisfaction.
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Love Olive Kitchen -->
+                <section class="doc-section mb-4">
+                    <h2 class="h4 section-title">Love Olive Kitchen: A Disruptive Project</h2>
+                    <p>
+                        Founded a year and a half ago, Love Olive Kitchen represents the culmination of years of
+                        research and development in healthy gastronomy. What began as a single dish has evolved into a
+                        complete menu that challenges the paradigms of the food industry.
+                    </p>
+                    <p>
+                        Leticia has successfully positioned her brand as a leader in the conscious eating movement,
+                        demonstrating that healthy food can include bold flavors—citrus, spicy, sweet and sour—and even
+                        low-fat, low-sugar desserts, without compromising nutritional standards.
+                    </p>
+                </section>
+
+                <!-- Recognition and Contribution -->
+                <section class="doc-section mb-4">
+                    <h2 class="h4 section-title">Recognition and Contribution</h2>
+                    <p>
+                        Her work has positively impacted the health of numerous clients, particularly those with
+                        metabolic conditions such as diabetes, who have reported significant improvements in their
+                        glucose levels. This clinical success supports her methodology of combining pharmaceutical
+                        science with culinary art.
+                    </p>
+                    <p>
+                        Leticia Saenz continues to lead the mission of transforming the food industry, demonstrating
+                        that nutritional excellence and gastronomic pleasure are not mutually exclusive, but
+                        complementary when approached with scientific rigor and culinary creativity.
+                    </p>
+                </section>
+
+                <!-- Specialties -->
+                <section class="doc-section mb-5">
+                    <h2 class="h4 section-title">Specialties</h2>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge rounded-pill text-bg-light border">Allergen-free cooking</span>
+                        <span class="badge rounded-pill text-bg-light border">Nutrition for diabetes</span>
+                        <span class="badge rounded-pill text-bg-light border">Culinary chemistry</span>
+                        <span class="badge rounded-pill text-bg-light border">Functional recipe development</span>
+                        <span class="badge rounded-pill text-bg-light border">Conscious gastronomy</span>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER (replicado del index) -->
+<footer style="background-color:#f7d7df;" class="p-4">
+  <div class="container justify-content-between align-items-center gap-3">
+    <div class="row">
+      <div class="col-12 p-3">
+        <h1 class="text-center">Don´t miss a thing</h1>
+      </div>
+
+      <div class="col-4 col-md-5"></div>
+      <div class="col-2 col-md-1 p-1">
+        <a href="https://www.facebook.com/LoveOliveKitchen" target="_blank" rel="noopener">
+          <img src="./assets/img/facebook-logo.png" alt="Facebook" class="w-100">
+        </a>
+      </div>
+      <div class="col-2 col-md-1 p-1">
+        <a href="https://www.instagram.com/love_olive_kitchen_6153151445/" target="_blank" rel="noopener">
+          <img src="./assets/img/instagram-logo.png" alt="Instagram" class="w-100">
+        </a>
+      </div>
+      <div class="col-4 col-md-5"></div>
+
+      <div class="col-12 p-3">
+        <ul class="footer-menu instrument-sans-regular m-0 p-0">
+          <li>
+            <!-- Sin enlace -->
+            <span>Love Olive Kitchen 2025</span>
+          </li>
+          <li>
+            <!-- Enlace a la página legal -->
+            <a href="legal-notice.html">Legal Notice</a>
+          </li>
+          <li>
+            <!-- WhatsApp con mensaje en inglés -->
+            <a href="https://wa.me/16154742818?text=Hello%20Love%20Olive%20Kitchen!%20I%20would%20like%20to%20get%20in%20touch%20for%20a%20general%20inquiry.%20Could%20you%20please%20assist%20me%3F"
+               target="_blank" rel="noopener">
+              Contact Us
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- FIN FOOTER -->
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
